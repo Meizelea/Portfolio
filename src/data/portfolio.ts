@@ -147,7 +147,7 @@ export const portfolioData: PortfolioData = {
     email: 'edwardglobio@gmail.com',
     phone: '09478271231',
     avatarInitials: 'JG',
-    avatarUrl: '',
+    avatarUrl: '/images/avatar.jpg',
     summary:
       '4th-year Bachelor of Science in Computer Science student at City College of Angeles with practical experience in full-stack web development using React, Python, and Django. Proven ability to design role-based access systems, manage relational databases, and deploy functional software solutions. Seeking an On-the-Job Training (OJT) opportunity in order to contribute to real-world software engineering and IT operations.',
     bio: [

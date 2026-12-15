@@ -1,4 +1,88 @@
+import { useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { ProjectMockupKind } from '../data/portfolio';
+
+const COMPETS_SLIDES = [
+  { src: '/images/compets-home.jpg', label: 'Home', url: 'compets/index.html' },
+  { src: '/images/compets-about.jpg', label: 'About', url: 'compets/about.html' },
+  { src: '/images/compets-breed.jpg', label: 'Listings', url: 'compets/breed.php' },
+  { src: '/images/compets-chat.jpg', label: 'Chat', url: 'compets/message.php' },
+  { src: '/images/compets-admin.jpg', label: 'Admin', url: 'compets/admin_dashboard.php' },
+];
+
+function CompetsGalleryMockup({
+  BrowserWrapper,
+}: {
+  BrowserWrapper: React.ComponentType<{ url: string; children: React.ReactNode }>;
+}) {
+  const [slideIdx, setSlideIdx] = useState(0);
+  const current = COMPETS_SLIDES[slideIdx];
+
+  const prev = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setSlideIdx((i) => (i - 1 + COMPETS_SLIDES.length) % COMPETS_SLIDES.length);
+  };
+
+  const next = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setSlideIdx((i) => (i + 1) % COMPETS_SLIDES.length);
+  };
+
+  return (
+    <BrowserWrapper url={current.url}>
+      <div className="relative bg-[#0f1014]">
+        <img
+          src={current.src}
+          alt={`ComPets ${current.label} view`}
+          className="aspect-[16/9] w-full object-cover object-top"
+        />
+
+        {/* Prev / Next Controls */}
+        <button
+          type="button"
+          onClick={prev}
+          aria-label="Previous ComPets screenshot"
+          className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full border border-white/20 bg-black/65 p-1.5 text-white backdrop-blur-md transition-colors hover:bg-black/90"
+        >
+          <ChevronLeft className="h-4 w-4" />
+        </button>
+
+        <button
+          type="button"
+          onClick={next}
+          aria-label="Next ComPets screenshot"
+          className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full border border-white/20 bg-black/65 p-1.5 text-white backdrop-blur-md transition-colors hover:bg-black/90"
+        >
+          <ChevronRight className="h-4 w-4" />
+        </button>
+
+        {/* Bottom Screenshot Switcher Tabs */}
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="flex flex-wrap items-center justify-center gap-1.5 border-t border-white/10 bg-[#16171a] px-3 py-2"
+        >
+          {COMPETS_SLIDES.map((slide, idx) => (
+            <button
+              key={slide.label}
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setSlideIdx(idx);
+              }}
+              className={`rounded-full px-2.5 py-0.5 text-[10px] font-medium transition-colors ${
+                idx === slideIdx
+                  ? 'bg-white text-[#101010]'
+                  : 'bg-white/[0.06] text-neutral-400 hover:text-white'
+              }`}
+            >
+              {slide.label}
+            </button>
+          ))}
+        </div>
+      </div>
+    </BrowserWrapper>
+  );
+}
 
 function BrowserFrame({
   url,
@@ -99,57 +183,7 @@ export function ProjectMockup({ kind }: { kind: ProjectMockupKind }) {
   }
 
   if (kind === 'compets') {
-    return (
-      <BrowserFrame url="compets.angeles.ph/adopt">
-        <div className="bg-[#12151c] p-5 text-xs">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/8 pb-3">
-            <div>
-              <p className="text-sm font-semibold text-white">ComPets — Angeles City</p>
-              <p className="text-[11px] text-neutral-400">
-                Connecting rescued strays with local adopters
-              </p>
-            </div>
-            <div className="flex gap-1.5">
-              <span className="rounded-full bg-amber-400/15 px-2.5 py-1 text-[10px] font-medium text-amber-300">
-                All Rescues
-              </span>
-              <span className="rounded-full bg-white/6 px-2.5 py-1 text-[10px] text-neutral-400">
-                Dogs
-              </span>
-              <span className="rounded-full bg-white/6 px-2.5 py-1 text-[10px] text-neutral-400">
-                Cats
-              </span>
-            </div>
-          </div>
-
-          <div className="mt-4 grid gap-3 sm:grid-cols-3">
-            {[
-              { name: 'Mochi', breed: 'Aspin · 1 yr', tag: 'Vaccinated', color: 'from-amber-500/20 to-orange-500/10' },
-              { name: 'Biscoff', breed: 'Puspin · 8 mos', tag: 'Ready for Home', color: 'from-sky-500/20 to-indigo-500/10' },
-              { name: 'Luna', breed: 'Mixed · 2 yrs', tag: 'Friendly', color: 'from-emerald-500/20 to-teal-500/10' },
-            ].map((pet) => (
-              <div
-                key={pet.name}
-                className="overflow-hidden rounded-lg border border-white/8 bg-[#181c24]"
-              >
-                <div className={`h-20 bg-gradient-to-br ${pet.color} p-2.5 flex items-end`}>
-                  <span className="rounded bg-black/45 px-2 py-0.5 text-[10px] text-neutral-200">
-                    {pet.tag}
-                  </span>
-                </div>
-                <div className="p-3">
-                  <p className="font-medium text-white">{pet.name}</p>
-                  <p className="text-[11px] text-neutral-400">{pet.breed}</p>
-                  <div className="mt-2.5 rounded bg-white/10 py-1 text-center text-[10px] font-medium text-white">
-                    Send Adoption Inquiry
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </BrowserFrame>
-    );
+    return <CompetsGalleryMockup BrowserWrapper={BrowserFrame} />;
   }
 
   if (kind === 'rpg') {
